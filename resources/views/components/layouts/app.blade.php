@@ -42,7 +42,7 @@
     @includeWhen(app()->environment('production'), 'components.analytics.google-ads')
 </head>
 
-<body class="min-h-screen flex flex-col bg-white">
+<body class="min-h-screen flex flex-col bg-white" @if (config('view.scroll_up_enabled')) style="--chat-offset-bottom: 6rem" @endif>
     @if ($yandexCounterId)
         <noscript>
             <div>
@@ -60,7 +60,11 @@
 
     <x-layouts.footer />
 
-    <x-ui.floating-contact />
+    @if (config('contacts.widget.mode') === 'chat' && config('contacts.widget.site_key'))
+        <script defer src="{{ config('contacts.widget.script') }}" data-site="{{ config('contacts.widget.site_key') }}"></script>
+    @elseif (config('contacts.widget.mode') === 'legacy')
+        <x-ui.floating-contact />
+    @endif
     @vite('resources/js/app.js')
 </body>
 

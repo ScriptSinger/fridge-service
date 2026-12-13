@@ -16,6 +16,12 @@ return [
     'whatsapp_tel' => env('CONTACT_WHATSAPP_TEL'),
     'vk_url' => env('CONTACT_VK_URL', 'https://vk.ru/rbtufa2016'),
 
+    'widget' => [
+        'mode' => env('CONTACT_WIDGET_MODE', 'chat'),
+        'script' => env('CHAT_WIDGET_URL', 'https://chat.start-stop.su/widget.js'),
+        'site_key' => env('CHAT_WIDGET_KEY'),
+    ],
+
     'address_full' => env(
         'CONTACT_ADDRESS_FULL',
         'ул. Рихарда Зорге, 63'

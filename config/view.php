@@ -2,6 +2,8 @@
 
 return [
 
+    'scroll_up_enabled' => env('SCROLL_UP_ENABLED', false),
+
     /*
     |--------------------------------------------------------------------------
     | View Storage Paths
