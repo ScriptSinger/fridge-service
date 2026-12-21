@@ -20,6 +20,10 @@
             trackLinks: true,
         });
 
+        window.addEventListener('lead-goal', ({ detail }) => {
+            ym({{ $counter }}, 'reachGoal', detail);
+        });
+
         const sendSPAHit = () => ym({{ $counter }}, 'hit', location.pathname + location.search);
         window.addEventListener('popstate', sendSPAHit);
         window.addEventListener('hashchange', sendSPAHit);
