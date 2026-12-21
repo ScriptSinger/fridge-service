@@ -112,5 +112,19 @@ jobs:
             docker compose exec php php artisan view:cache
             docker compose exec php php artisan event:cache
             docker compose run --rm php php artisan migrate --force
+
+            # Compose can reuse the PHP container with stale OPcache entries.
+            docker compose exec -T php sh -ec 'test "$(cat /proc/1/comm)" = php-fpm && kill -USR2 1'
             docker compose restart queue
+
+            # Check Laravel through nginx and PHP-FPM, including during a graceful reload.
+            attempts=10
+            until docker compose exec -T nginx wget -q -T 3 -O /dev/null http://127.0.0.1/up; do
+              attempts=$((attempts - 1))
+              if [ "$attempts" -eq 0 ]; then
+                echo "Laravel /up failed after PHP-FPM reload" >&2
+                exit 1
+              fi
+              sleep 2
+            done
           EOF
