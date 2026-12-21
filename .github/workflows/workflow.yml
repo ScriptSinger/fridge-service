@@ -93,38 +93,16 @@ jobs:
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/tmp/release.tar.gz
 
       - name: Deploy on Server
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
         run: |
-          ssh -i ~/.ssh/id_ed25519 ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+          set -eo pipefail
+          test -n "$ENV_FILE"
+          printf '%s\n' "$ENV_FILE" | ssh -i ~/.ssh/id_ed25519 ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} '
             set -e
-
             cd ~/appliance_repair
-
             tar -xzf /tmp/release.tar.gz -C .
-
-            echo "${{ secrets.ENV_FILE }}" > .env
-
-            docker compose up -d --build --remove-orphans
-            docker compose exec php php artisan storage:link
-            docker compose exec php php artisan optimize:clear
-            docker compose exec php php artisan config:clear
-            docker compose exec php php artisan config:cache
-            docker compose exec php php artisan route:cache
-            docker compose exec php php artisan view:cache
-            docker compose exec php php artisan event:cache
-            docker compose run --rm php php artisan migrate --force
-
-            # Compose can reuse the PHP container with stale OPcache entries.
-            docker compose exec -T php sh -ec 'test "$(cat /proc/1/comm)" = php-fpm && kill -USR2 1'
-            docker compose restart queue
-
-            # Check Laravel through nginx and PHP-FPM, including during a graceful reload.
-            attempts=10
-            until docker compose exec -T nginx wget -q -T 3 -O /dev/null http://127.0.0.1/up; do
-              attempts=$((attempts - 1))
-              if [ "$attempts" -eq 0 ]; then
-                echo "Laravel /up failed after PHP-FPM reload" >&2
-                exit 1
-              fi
-              sleep 2
-            done
-          EOF
+            (umask 077; cat > .env.new)
+            mv .env.new .env
+            exec sh docker/deploy.sh </dev/null
+          '
