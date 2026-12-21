@@ -61,8 +61,7 @@
     <x-layouts.footer />
 
     @if (config('contacts.widget.mode') === 'chat' && config('contacts.widget.site_key'))
-        <script defer src="{{ config('contacts.widget.script') }}"
-            data-site="{{ config('contacts.widget.site_key') }}" data-track-ru-phone-in-message></script>
+        <script defer src="{{ config('contacts.widget.script') }}" data-site="{{ config('contacts.widget.site_key') }}"></script>
     @elseif (config('contacts.widget.mode') === 'legacy')
         <x-ui.floating-contact />
     @endif
