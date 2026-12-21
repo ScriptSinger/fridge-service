@@ -15,6 +15,7 @@ import contentLightbox from "./components/contentLightbox";
 import yandexMap from "./components/yandexMap";
 import breadcrumbScroll from "./components/breadcrumbScroll";
 import initContactClickTracking from "./contactClickTracking";
+import initGoogleAnalytics from "./googleAnalytics";
 
 // делаем Alpine глобальным
 window.Alpine = Alpine;
@@ -40,3 +41,4 @@ Alpine.directive("phone", (el) => phoneMask(el));
 Alpine.start();
 
 initContactClickTracking();
+initGoogleAnalytics(document.querySelector("script[data-ga4-id]")?.dataset.ga4Id);
