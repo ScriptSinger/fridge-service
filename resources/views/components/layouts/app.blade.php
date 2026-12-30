@@ -40,6 +40,7 @@
     @vite('resources/css/app.css')
     @includeWhen(app()->environment('production'), 'components.analytics.metrika')
     @includeWhen(app()->environment('production'), 'components.analytics.google-ads')
+    @includeWhen(app()->environment('production'), 'components.analytics.clarity')
 </head>
 
 <body class="min-h-screen flex flex-col bg-white" @if (config('view.scroll_up_enabled')) style="--chat-offset-bottom: 6rem" @endif>
