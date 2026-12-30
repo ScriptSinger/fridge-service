@@ -35,7 +35,7 @@
             ])
             x-data="galleryCard(null)" @hero-image-zoom.window="openModal()">
             @if ($gallery->description)
-                <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm lg:self-start">
+                <div class="min-w-0 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm lg:self-start">
                     <div
                         x-data="contentLightbox()"
                         x-init="init()"
