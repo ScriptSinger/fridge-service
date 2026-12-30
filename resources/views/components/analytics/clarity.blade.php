@@ -1,6 +1,6 @@
 @php($projectId = config('analytics.clarity_project_id'))
 @if (is_string($projectId) && preg_match('/\A[a-zA-Z0-9]+\z/', $projectId)
-    && !request()->hasCookie(config('analytics.opt_out_cookie'))
+    && !request()->cookies->has(config('analytics.opt_out_cookie'))
     && !in_array(request()->ip(), config('analytics.exclude_ips'), true))
     <script>
         (function (c, l, a, r, i, t, y) {

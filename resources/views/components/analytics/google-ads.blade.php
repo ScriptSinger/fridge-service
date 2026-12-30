@@ -2,7 +2,7 @@
 @php($measurementId = config('analytics.google_analytics'))
 @php($tagId = $adsId ?: $measurementId)
 @php($optOutCookie = config('analytics.opt_out_cookie'))
-@if(app()->environment('production') && $tagId && !request()->hasCookie($optOutCookie))
+@if(app()->environment('production') && $tagId && !request()->cookies->has($optOutCookie))
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ $tagId }}" data-ga4-id="{{ $measurementId }}"></script>
     <script>

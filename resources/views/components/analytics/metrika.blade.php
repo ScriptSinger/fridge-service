@@ -1,7 +1,7 @@
 @php($counter = config('analytics.yandex_metrika'))
 @php($excludeIps = config('analytics.exclude_ips', []))
 @php($optOutCookie = config('analytics.opt_out_cookie'))
-@if(app()->environment('production') && $counter && ! in_array(request()->ip(), $excludeIps) && ! request()->hasCookie($optOutCookie))
+@if(app()->environment('production') && $counter && ! in_array(request()->ip(), $excludeIps) && ! request()->cookies->has($optOutCookie))
     <script type="text/javascript">
         (function(m,e,t,r,i,k,a){
             m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
